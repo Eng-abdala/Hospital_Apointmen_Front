@@ -143,12 +143,14 @@ const ManageUsers = () => {
           />
 
           <FormField
-            label="Password (Required - min 6 characters)"
+            label="Password (8+ characters, uppercase, lowercase, and number)"
             id="password"
             type="password"
             value={form.password}
             onChange={e => setForm({ ...form, password: e.target.value })}
-            minLength={6}
+            minLength={8}
+            pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}"
+            title="Use at least 8 characters, including one uppercase letter, one lowercase letter, and one number."
             required
           />
 

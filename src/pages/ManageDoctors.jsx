@@ -128,9 +128,10 @@ const ManageDoctors = () => {
   );
 
   return (
-    <div>
-      <ErrorToast message={errorMsg} type="error" onClose={() => setErrorMsg('')} />
-      <ErrorToast message={successMsg} type="success" onClose={() => setSuccessMsg('')} />
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 -m-8 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <ErrorToast message={errorMsg} type="error" onClose={() => setErrorMsg('')} />
+        <ErrorToast message={successMsg} type="success" onClose={() => setSuccessMsg('')} />
 
       <PageHeader
         title="Doctors"
@@ -139,17 +140,19 @@ const ManageDoctors = () => {
         onActionClick={() => { setEditingId(null); setUserMode('new'); setForm(emptyForm); setModalOpen(true); }}
       />
 
-      <DataTable
-        headers={tableHeaders}
-        items={filtered}
-        loading={loading}
-        searchPlaceholder="Search by name, username or specialization..."
-        searchValue={search}
-        onSearchChange={setSearch}
-        actions={isAdmin ? renderActions : null}
-      />
+      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+        <DataTable
+          headers={tableHeaders}
+          items={filtered}
+          loading={loading}
+          searchPlaceholder="Search by name, username or specialization..."
+          searchValue={search}
+          onSearchChange={setSearch}
+          actions={isAdmin ? renderActions : null}
+        />
+      </div>
 
-      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={editingId ? 'Edit Doctor' : 'Add Doctor'}>
+      <Modal size="lg" isOpen={modalOpen} onClose={() => setModalOpen(false)} title={editingId ? 'Edit Doctor' : 'Add Doctor'}>
         <form onSubmit={handleSubmit} className="space-y-4">
           
           {!editingId && (
@@ -169,7 +172,7 @@ const ManageDoctors = () => {
           )}
 
           {userMode === 'new' && !editingId && (
-            <div className="grid grid-cols-3 gap-4 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
               <FormField
                 label="Username"
                 id="username"
@@ -186,13 +189,15 @@ const ManageDoctors = () => {
                 required
               />
               <FormField
-                label="Password"
+                label="Password (8+ characters, Aa1 required)"
                 id="password"
                 type="password"
                 value={form.password}
                 onChange={e => setForm({ ...form, password: e.target.value })}
                 required
-                minLength={6}
+                minLength={8}
+                pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}"
+                title="Use at least 8 characters, including one uppercase letter, one lowercase letter, and one number."
               />
             </div>
           )}
@@ -209,7 +214,7 @@ const ManageDoctors = () => {
             />
           )}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
               label="Full Name"
               id="fullName"
@@ -229,7 +234,7 @@ const ManageDoctors = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
               label="Phone"
               id="phone"
@@ -264,6 +269,7 @@ const ManageDoctors = () => {
           </div>
         </form>
       </Modal>
+      </div>
     </div>
   );
 };

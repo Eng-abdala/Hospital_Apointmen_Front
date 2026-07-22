@@ -50,7 +50,7 @@ const Prescriptions = () => {
         const myDoc = loadedDoctors.find(d => d.userId === user?.userId);
         if (myDoc) {
           const myApptRes = await api.get(`/appointments/doctor/${myDoc.doctorId}`).catch(() => ({ data: [] }));
-          visibleAppts = myApptRes.data || [];
+          visibleAppts = (myApptRes.data || []).filter(a => a.status === 'CONFIRMED' || a.status === 'COMPLETED');
           const myApptIds = new Set(visibleAppts.map(a => a.id));
           allPrescriptions = allPrescriptions.filter(p => myApptIds.has(p.appointmentId));
         }

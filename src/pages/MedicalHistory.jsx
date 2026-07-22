@@ -51,7 +51,9 @@ const MedicalHistory = () => {
         const myDoc = (doctorsRes.data || []).find(d => d.userId === user?.userId);
         if (myDoc) {
           const apptRes = await api.get(`/appointments/doctor/${myDoc.doctorId}`).catch(() => ({ data: [] }));
-          const myPatientIds = [...new Set((apptRes.data || []).map(a => a.patientId))];
+          const myPatientIds = [...new Set((apptRes.data || [])
+            .filter(a => a.status === 'CONFIRMED' || a.status === 'COMPLETED')
+            .map(a => a.patientId))];
           
           const myPatients = loadedPatients.filter(p => myPatientIds.includes(p.patientId));
           setDoctorPatients(myPatients);

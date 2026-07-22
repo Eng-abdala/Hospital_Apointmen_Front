@@ -224,6 +224,7 @@ const Appointments = () => {
             type="datetime-local"
             value={form.appointmentDate}
             onChange={e => setForm({ ...form, appointmentDate: e.target.value })}
+            min={new Date().toISOString().slice(0, 16)}
             required
           />
 

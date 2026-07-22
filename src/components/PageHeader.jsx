@@ -1,11 +1,15 @@
 import React from 'react';
 
-const PageHeader = ({ title, subtitle, actionText, onActionClick }) => {
+// One simple header for every page. Optional props keep each page's design flexible.
+const PageHeader = ({ title, subtitle, actionText, onActionClick, icon: Icon }) => {
   return (
     <div className="flex items-center justify-between mb-6">
-      <div>
-        <h2 className="text-3xl font-bold text-gray-800">{title}</h2>
-        {subtitle && <p className="text-gray-500 text-sm mt-1">{subtitle}</p>}
+      <div className="flex items-center gap-3">
+        {Icon && <Icon size={32} className="text-blue-600" />}
+        <div>
+          <h2 className="text-3xl font-bold text-gray-800">{title}</h2>
+          {subtitle && <p className="text-gray-500 text-sm mt-1">{subtitle}</p>}
+        </div>
       </div>
       {actionText && onActionClick && (
         <button

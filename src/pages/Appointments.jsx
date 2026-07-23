@@ -94,11 +94,11 @@ const Appointments = () => {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this appointment?')) return;
+  const handleDelete = async (id, isPatientCancellation = false) => {
+    if (!window.confirm(isPatientCancellation ? 'Cancel this appointment? This cannot be undone.' : 'Delete this appointment?')) return;
     try {
-      await api.delete(`/appointments/${id}`);
-      setSuccessMsg('Appointment deleted.');
+      await api.delete(isPatientCancellation ? `/appointments/${id}/patient` : `/appointments/${id}`);
+      setSuccessMsg(isPatientCancellation ? 'Appointment cancelled.' : 'Appointment deleted.');
       fetchInitialData();
     } catch (err) {
       setErrorMsg(getErrorMessage(err, 'Failed to delete appointment.'));
@@ -117,7 +117,7 @@ const Appointments = () => {
     };
     try {
       if (editingId) {
-        await api.put(`/appointments/${editingId}`, payload);
+        await api.put(isPatient ? `/appointments/${editingId}/patient` : `/appointments/${editingId}`, payload);
         setSuccessMsg('Appointment updated.');
       } else {
         await api.post('/appointments', payload);
@@ -157,6 +157,16 @@ const Appointments = () => {
             setModalOpen(true);
           }} className="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Edit</button>
           <button onClick={() => handleDelete(item.id)} className="text-red-500 hover:text-red-700 font-semibold text-sm">Delete</button>
+        </>
+      )}
+      {isPatient && item.status === 'SCHEDULED' && (
+        <>
+          <button onClick={() => {
+            setEditingId(item.id);
+            setForm({ patientId: item.patientId || '', doctorId: item.doctorId || '', appointmentDate: item.appointmentDate?.slice(0, 16) || '', status: 'SCHEDULED', notes: item.notes || '' });
+            setModalOpen(true);
+          }} className="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Edit</button>
+          <button onClick={() => handleDelete(item.id, true)} className="text-red-500 hover:text-red-700 font-semibold text-sm">Cancel</button>
         </>
       )}
     </div>

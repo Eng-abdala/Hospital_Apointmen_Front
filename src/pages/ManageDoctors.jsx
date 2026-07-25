@@ -8,7 +8,7 @@ import FormField from '../components/FormField';
 import SelectField from '../components/SelectField';
 import ErrorToast, { getErrorMessage } from '../components/ErrorToast';
 
-const emptyForm = { userId: '', username: '', email: '', password: '', specializationId: '', fullName: '', phone: '', consultationFee: '', bio: '' };
+const emptyForm = { userId: '', username: '', email: '', password: '', specializationId: '', fullName: '', gender: 'MALE', phone: '', numberFee: '', bio: '' };
 
 const ManageDoctors = () => {
   const { user } = useContext(AuthContext);
@@ -77,7 +77,7 @@ const ManageDoctors = () => {
     const payload = {
       ...form,
       specializationId: Number(form.specializationId),
-      consultationFee: Number(form.consultationFee),
+      numberFee: Number(form.numberFee),
       userId: userMode === 'existing' && form.userId ? Number(form.userId) : null
     };
 
@@ -111,8 +111,9 @@ const ManageDoctors = () => {
     { label: 'Full Name', key: 'fullName' },
     { label: 'User (Username)', render: (item) => item.username ? `${item.username} (ID: ${item.userId})` : `ID: ${item.userId}` },
     { label: 'Specialization', render: (item) => <span className="px-2 py-1 rounded bg-indigo-50 text-indigo-700 text-xs font-semibold">{item.specializationName || item.specialization}</span> },
+    { label: 'Gender', render: (item) => item.gender === 'FEMALE' ? 'Female' : item.gender === 'MALE' ? 'Male' : '-' },
     { label: 'Phone', key: 'phone' },
-    { label: 'Fee ($)', key: 'consultationFee' }
+    { label: 'Fee ($)', key: 'numberFee' }
   ];
 
   const renderActions = (item) => (
@@ -120,7 +121,7 @@ const ManageDoctors = () => {
       <button onClick={() => {
         setEditingId(item.doctorId);
         setUserMode('existing');
-        setForm({ userId: item.userId || '', username: '', email: '', password: '', specializationId: item.specializationId || '', fullName: item.fullName || '', phone: item.phone || '', consultationFee: item.consultationFee || '', bio: item.bio || '' });
+        setForm({ userId: item.userId || '', username: '', email: '', password: '', specializationId: item.specializationId || '', fullName: item.fullName || '', gender: item.gender || 'MALE', phone: item.phone || '', numberFee: item.numberFee || '', bio: item.bio || '' });
         setModalOpen(true);
       }} className="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Edit</button>
       <button onClick={() => handleDelete(item.doctorId)} className="text-red-500 hover:text-red-700 font-semibold text-sm">Delete</button>
@@ -235,6 +236,18 @@ const ManageDoctors = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <SelectField
+              label="Gender"
+              id="gender"
+              value={form.gender}
+              onChange={e => setForm({ ...form, gender: e.target.value })}
+              options={[
+                { label: 'Male', value: 'MALE' },
+                { label: 'Female', value: 'FEMALE' }
+              ]}
+              required
+            />
+
             <FormField
               label="Phone"
               id="phone"
@@ -243,12 +256,12 @@ const ManageDoctors = () => {
             />
 
             <FormField
-              label="Consultation Fee ($)"
-              id="fee"
+              label="Number Fee ($)"
+              id="numberFee"
               type="number"
               step="0.01"
-              value={form.consultationFee}
-              onChange={e => setForm({ ...form, consultationFee: e.target.value })}
+              value={form.numberFee}
+              onChange={e => setForm({ ...form, numberFee: e.target.value })}
               required
             />
           </div>

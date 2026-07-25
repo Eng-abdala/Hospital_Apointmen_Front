@@ -17,6 +17,7 @@ const Appointments = () => {
   const isAdmin = role === 'ROLE_ADMIN';
   const isDoctor = role === 'ROLE_DOCTOR';
   const isPatient = role === 'ROLE_PATIENT';
+  const canUpdateStatus = isAdmin || isDoctor;
 
   const [appointments, setAppointments] = useState([]);
   const [patients, setPatients] = useState([]);
@@ -143,6 +144,19 @@ const Appointments = () => {
 
   const renderActions = (item) => (
     <div className="flex justify-end gap-2">
+      {canUpdateStatus && (
+        <select
+          aria-label={`Update appointment ${item.id} status`}
+          value={item.status}
+          onChange={(e) => handleUpdateStatus(item.id, e.target.value)}
+          className="rounded border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700"
+        >
+          <option value="SCHEDULED">Scheduled</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      )}
       {isDoctor && item.status === 'SCHEDULED' && (
         <>
           <button onClick={() => handleUpdateStatus(item.id, 'CONFIRMED')} className="bg-green-600 hover:bg-green-700 text-white px-2 py-1 rounded text-xs font-semibold transition">Accept</button>

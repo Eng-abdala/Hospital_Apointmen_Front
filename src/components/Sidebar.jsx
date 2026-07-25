@@ -50,7 +50,7 @@ const Sidebar = () => {
   else links = patientLinks;
 
   return (
-    <div className="w-64 bg-gradient-to-b from-blue-700 to-blue-900 text-white flex flex-col min-h-screen shadow-xl">
+    <aside className="sticky top-0 h-screen w-64 shrink-0 bg-gradient-to-b from-blue-700 to-blue-900 text-white flex flex-col shadow-xl">
       {/* Logo Section */}
       <div className="p-6 border-b border-blue-600">
         <div className="flex items-center gap-2 mb-2">
@@ -84,7 +84,7 @@ const Sidebar = () => {
           );
         })}
       </nav>
-    </div>
+    </aside>
   );
 };
 

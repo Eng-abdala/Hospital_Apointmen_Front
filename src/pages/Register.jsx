@@ -22,10 +22,10 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState('');
 
-  const handleFieldChange = (field) => (e) => {
+  const handleFieldChange = (field, numericOnly = false) => (e) => {
     setFormData(prev => ({
       ...prev,
-      [field]: e.target.value
+      [field]: numericOnly ? e.target.value.replace(/\D/g, '').slice(0, 10) : e.target.value
     }));
   };
 
@@ -111,7 +111,7 @@ const Register = () => {
             <section>
               <h3 className="text-lg font-semibold text-gray-800 mb-4 pb-3 border-b-2 border-gray-200">Account Details</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <TextInput label="Username" icon={FiUser} value={formData.username} onChange={handleFieldChange('username')} placeholder="Create username" required />
+                <TextInput label="Username" icon={FiUser} value={formData.username} onChange={handleFieldChange('username')} placeholder="Create username" minLength={3} maxLength={50} pattern="[A-Za-z][A-Za-z0-9_]{2,49}" title="Start with a letter; use only letters, numbers, and underscores." required />
                 <TextInput label="Email" type="email" icon={FiMail} value={formData.email} onChange={handleFieldChange('email')} placeholder="your@email.com" required />
                 <TextInput label="Password" type="password" icon={FiLock} value={formData.password} onChange={handleFieldChange('password')} placeholder="8+ characters, Aa1 required" minLength={8} pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}" title="Use at least 8 characters, including one uppercase letter, one lowercase letter, and one number." required />
               </div>
@@ -121,8 +121,8 @@ const Register = () => {
               <h3 className="text-lg font-semibold text-gray-800 mb-4 pb-3 border-b-2 border-gray-200">Patient Profile</h3>
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <TextInput label="Full Name" icon={FiUser} value={formData.fullName} onChange={handleFieldChange('fullName')} placeholder="Enter full name" required />
-                  <TextInput label="Phone Number" type="tel" icon={FiPhone} value={formData.phone} onChange={handleFieldChange('phone')} placeholder="Enter phone number" />
+                  <TextInput label="Full Name" icon={FiUser} value={formData.fullName} onChange={handleFieldChange('fullName')} placeholder="Enter full name" minLength={3} maxLength={100} pattern="[A-Za-z][A-Za-z .'-]{2,99}" title="Use letters, spaces, periods, apostrophes, or hyphens only." required />
+                  <TextInput label="Phone Number" type="tel" icon={FiPhone} value={formData.phone} onChange={handleFieldChange('phone', true)} placeholder="10 digits" maxLength={10} pattern="[0-9]{10}" title="Enter exactly 10 digits." inputMode="numeric" required />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <TextInput label="Date of Birth" type="date" icon={FiCalendar} value={formData.dateOfBirth} onChange={handleFieldChange('dateOfBirth')} max={new Date().toISOString().split('T')[0]} required />

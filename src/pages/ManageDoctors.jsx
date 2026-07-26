@@ -180,6 +180,10 @@ const ManageDoctors = () => {
                 value={form.username}
                 onChange={e => setForm({ ...form, username: e.target.value })}
                 required
+                minLength={3}
+                maxLength={50}
+                pattern="[A-Za-z][A-Za-z0-9_]{2,49}"
+                title="Start with a letter; use only letters, numbers, and underscores."
               />
               <FormField
                 label="Email"
@@ -222,6 +226,10 @@ const ManageDoctors = () => {
               value={form.fullName}
               onChange={e => setForm({ ...form, fullName: e.target.value })}
               required
+              minLength={3}
+              maxLength={100}
+              pattern="[A-Za-z][A-Za-z .'-]{2,99}"
+              title="Use letters, spaces, periods, apostrophes, or hyphens only."
             />
 
             <SelectField
@@ -251,8 +259,15 @@ const ManageDoctors = () => {
             <FormField
               label="Phone"
               id="phone"
+              type="tel"
               value={form.phone}
               onChange={e => setForm({ ...form, phone: e.target.value })}
+              required
+              maxLength={10}
+              pattern="[0-9]{10}"
+              title="Enter exactly 10 digits."
+              inputMode="numeric"
+              numericOnly
             />
 
             <FormField
@@ -260,6 +275,7 @@ const ManageDoctors = () => {
               id="numberFee"
               type="number"
               step="0.01"
+              min="0.01"
               value={form.numberFee}
               onChange={e => setForm({ ...form, numberFee: e.target.value })}
               required

@@ -127,6 +127,10 @@ const Specializations = () => {
             placeholder="e.g. Cardiology"
             onChange={e => setForm({ ...form, name: e.target.value })}
             required
+            minLength={3}
+            maxLength={100}
+            pattern="[A-Za-z][A-Za-z &'\-]{2,99}"
+            title="Use letters, spaces, apostrophes, hyphens, and ampersands only; numbers are not allowed."
           />
 
           <FormField

@@ -131,6 +131,10 @@ const ManageUsers = () => {
             value={form.username}
             onChange={e => setForm({ ...form, username: e.target.value })}
             required
+            minLength={3}
+            maxLength={50}
+            pattern="[A-Za-z][A-Za-z0-9_]{2,49}"
+            title="Start with a letter; use only letters, numbers, and underscores."
           />
 
           <FormField

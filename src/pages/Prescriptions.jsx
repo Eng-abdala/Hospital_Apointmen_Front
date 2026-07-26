@@ -181,6 +181,10 @@ const Prescriptions = () => {
             placeholder="e.g. Amoxicillin 500mg"
             onChange={e => setForm({ ...form, medication: e.target.value })}
             required
+            minLength={2}
+            maxLength={255}
+            pattern="(?=.*[A-Za-z]).+"
+            title="Medication must contain at least one letter."
           />
 
           <FormField
@@ -189,6 +193,10 @@ const Prescriptions = () => {
             value={form.dosage}
             placeholder="e.g. 1 tablet twice a day"
             onChange={e => setForm({ ...form, dosage: e.target.value })}
+            required
+            maxLength={255}
+            pattern="(?=.*[A-Za-z]).+"
+            title="Dosage must contain at least one letter."
           />
 
           <FormField
@@ -198,6 +206,8 @@ const Prescriptions = () => {
             value={form.instructions}
             placeholder="e.g. Take after meals"
             onChange={e => setForm({ ...form, instructions: e.target.value })}
+            maxLength={2000}
+            lettersAndSpacesOnly
           />
 
           <div className="flex justify-end space-x-3 pt-2">

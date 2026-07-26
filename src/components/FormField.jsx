@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FormField = ({ label, id, type = 'text', value, onChange, required = false, placeholder = '', minLength, min, max, step, rows, pattern, title }) => {
+const FormField = ({ label, id, type = 'text', value, onChange, required = false, placeholder = '', minLength, maxLength, min, max, step, rows, pattern, title, inputMode, numericOnly = false, lettersAndSpacesOnly = false }) => {
   const inputClass = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400";
   
   return (
@@ -14,9 +14,13 @@ const FormField = ({ label, id, type = 'text', value, onChange, required = false
           rows={rows || 3}
           className={inputClass}
           value={value}
-          onChange={onChange}
+          onChange={event => {
+            if (lettersAndSpacesOnly) event.target.value = event.target.value.replace(/[^A-Za-z ]/g, '');
+            onChange(event);
+          }}
           required={required}
           placeholder={placeholder}
+          maxLength={maxLength}
         />
       ) : (
         <input
@@ -24,15 +28,21 @@ const FormField = ({ label, id, type = 'text', value, onChange, required = false
           type={type}
           className={inputClass}
           value={value}
-          onChange={onChange}
+          onChange={event => {
+            if (numericOnly) event.target.value = event.target.value.replace(/\D/g, '').slice(0, maxLength);
+            if (lettersAndSpacesOnly) event.target.value = event.target.value.replace(/[^A-Za-z ]/g, '');
+            onChange(event);
+          }}
           required={required}
           placeholder={placeholder}
           minLength={minLength}
+          maxLength={maxLength}
           min={min}
           max={max}
           step={step}
           pattern={pattern}
           title={title}
+          inputMode={inputMode}
         />
       )}
     </div>

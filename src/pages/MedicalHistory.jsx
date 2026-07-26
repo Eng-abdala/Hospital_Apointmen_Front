@@ -176,6 +176,10 @@ const MedicalHistory = () => {
             placeholder="e.g. Hypertension"
             onChange={e => setForm({ ...form, condition: e.target.value })}
             required
+            minLength={3}
+            maxLength={255}
+            pattern="(?=.*[A-Za-z]).+"
+            title="Condition must contain at least one letter."
           />
 
           <FormField
